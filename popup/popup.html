@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maccabi Online RU</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon128.png" width="36" height="36" alt="">
+        <div>
+          <h1>Maccabi Online</h1>
+          <p class="subtitle">Офлайн-перевод интерфейса</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="permissionsSection" class="card permissions-card" hidden>
+        <p class="permissions-text">
+          Чтобы переводить интерфейс, разрешите доступ к сайтам <strong>maccabi4u.co.il</strong> и <strong>maccabi-dent.com</strong>.
+        </p>
+        <button id="grantPermissionsBtn" class="btn-primary" type="button">
+          Разрешить доступ к Maccabi
+        </button>
+      </section>
+
+      <button id="openMaccabiBtn" class="btn-primary" type="button">
+        Открыть Maccabi Online
+      </button>
+
+      <button id="reloadAllBtn" class="btn-outline" type="button" hidden>
+        ↻ Обновить расширение и страницу
+      </button>
+
+      <section class="card toggle-card">
+        <div class="toggle-info">
+          <label class="toggle-title" for="toggleSwitch">Перевод на русский</label>
+          <span id="statusText" class="toggle-status">Загрузка…</span>
+        </div>
+        <span class="switch">
+          <input
+            type="checkbox"
+            id="toggleSwitch"
+            role="switch"
+            class="visually-hidden"
+            aria-describedby="statusText"
+          >
+          <label class="slider" for="toggleSwitch" aria-hidden="true"></label>
+        </span>
+      </section>
+
+      <section id="statsSection" class="card stats-card" hidden>
+        <div class="stat-row">
+          <span>В словаре фраз</span>
+          <strong id="dictCount">0</strong>
+        </div>
+        <div class="stat-row">
+          <span>Переведено на странице</span>
+          <strong id="translatedCount">0</strong>
+        </div>
+        <div class="stat-row">
+          <span>Непереведённых ивритских строк</span>
+          <strong id="untranslatedCount">0</strong>
+        </div>
+      </section>
+
+      <section id="harvestSection" class="card harvest-card" hidden>
+        <button id="copyUntranslatedBtn" class="btn-secondary" type="button">
+          Скопировать непереведённые (JSON)
+        </button>
+        <p id="copyStatus" class="copy-status" role="status"></p>
+        <p id="copyHint" class="hint">
+          Перед отправкой проверьте список и удалите личные или медицинские данные.
+        </p>
+      </section>
+
+      <p id="notMaccabiNotice" class="notice" hidden>
+        Откройте вкладку <strong>online.maccabi4u.co.il</strong>, <strong>mac.maccabi4u.co.il</strong>, <strong>tivi.maccabi4u.co.il</strong>, <strong>maccabipharm.maccabi4u.co.il</strong> или <strong>maccabi-dent.com</strong>, чтобы управлять переводом на странице.
+      </p>
+    </main>
+  </div>
+
+  <script src="../src/shared/constants.js"></script>
+  <script src="../src/shared/browser-api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

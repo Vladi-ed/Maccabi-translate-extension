@@ -1,0 +1,2534 @@
+/*
+ * Maccabi Online — Russian UI layout & typography adjustments.
+ * - Preserves original RTL layout (`direction: rtl` is NOT changed).
+ * - All rules are scoped to `html.mac-ru-enabled` so toggling OFF immediately restores original styles.
+ * - Uses stable IDs and CSS-module prefix selectors (`[class*="..."]`) to survive webpack hash updates.
+ */
+
+html.mac-ru-enabled {
+  --mac-ru-sidebar-width: 330px;
+  --mac-ru-left-sidebar-width: 270px;
+  --mac-ru-left-gutter: 60px;
+  --mac-ru-font-stack: "Segoe UI Variable Text", "Segoe UI", "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Noto Sans", Heebo, sans-serif;
+}
+
+/* On large screens (>=1400px), widen the left QuickActions sidebar */
+@media (min-width: 1400px) {
+  html.mac-ru-enabled {
+    --mac-ru-left-sidebar-width: 310px;
+  }
+}
+
+/*
+ * Restore original RTL tab order on Homepage Lobby (4 tabs).
+ * Original Maccabi CSS uses inline <a> links inside a block div, so Unicode BiDi
+ * flips strong-LTR Russian labels left-to-right. Using RTL flex keeps Tab 1 on the right.
+ */
+html.mac-ru-enabled [class*="Lobby__tabsNav"] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  direction: rtl !important;
+  gap: 24px;
+}
+
+html.mac-ru-enabled [class*="Lobby__tabLink"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  direction: ltr !important;
+  white-space: nowrap !important;
+  margin-right: 0 !important;
+  padding: 0 10px !important;
+  height: 100% !important;
+}
+
+html.mac-ru-enabled [class*="Lobby__tabLink"].active {
+  padding-bottom: 0 !important;
+}
+
+html.mac-ru-enabled [class*="Lobby__tabLink"] [class*="Lobby__aggregation"] {
+  margin-left: 4px;
+}
+
+@media (max-width: 991.98px) {
+  html.mac-ru-enabled [class*="Lobby__tabsNav"] {
+    gap: 10px;
+    overflow-x: auto;
+  }
+}
+
+/* Cleaner Cyrillic typography without breaking SVG/icon elements */
+html.mac-ru-enabled body,
+html.mac-ru-enabled h1,
+html.mac-ru-enabled h2,
+html.mac-ru-enabled h3,
+html.mac-ru-enabled h4,
+html.mac-ru-enabled h5,
+html.mac-ru-enabled h6,
+html.mac-ru-enabled label,
+html.mac-ru-enabled button,
+html.mac-ru-enabled input,
+html.mac-ru-enabled select,
+html.mac-ru-enabled textarea,
+html.mac-ru-enabled .modal-content,
+html.mac-ru-enabled .modal-title,
+html.mac-ru-enabled .dropdown-item,
+html.mac-ru-enabled .boxChoose .title,
+html.mac-ru-enabled .sendToNumber span,
+html.mac-ru-enabled .vhSendToNumber span,
+html.mac-ru-enabled .flatpickr-calendar,
+html.mac-ru-enabled .ui-datepicker {
+  font-family: var(--mac-ru-font-stack) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Desktop breakpoint where #rightSideMenu & leftSideMenu are visible (Bootstrap xl >= 1200px) */
+@media (min-width: 1200px) {
+  /* Slimmer top blue header bar (-20px height, synced with fixed sidebars, search input, avatar & content) */
+  html.mac-ru-enabled [class*="components-Header-Header__wrap"] {
+    height: 92px !important;
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+  }
+
+  html.mac-ru-enabled [class*="components-Header-Header__impersonation"] {
+    top: 0 !important;
+    height: 92px !important;
+  }
+
+  html.mac-ru-enabled [class*="components-Header-Header__wrapAvatarAndPipe"] {
+    height: 92px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu {
+    width: var(--mac-ru-sidebar-width) !important;
+    top: 92px !important;
+    height: calc(100vh - 92px) !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__aboveAutoComplete"] {
+    top: 92px !important;
+    height: 8px !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__autocompleteInputGroup"] {
+    top: 100px !important;
+    direction: ltr !important;
+    width: calc(var(--mac-ru-sidebar-width) - 24px) !important;
+    padding-left: 42px !important;
+    padding-right: 12px !important;
+    background-position: 16px 14px !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__autocompleteLabel"],
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__autoCompleteIconClassName"] {
+    cursor: pointer !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__autocompleteLabel"] {
+    left: 44px !important;
+    right: 16px !important;
+    width: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: left !important;
+    direction: ltr !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu input[class*="Navigation__autocompleteInput"] {
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 30px !important;
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__disableBtn"] {
+    left: auto !important;
+    right: 14px !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__wrapNav"] {
+    padding-top: 58px !important;
+    direction: ltr !important;
+  }
+
+  html.mac-ru-enabled #rightSideMenu [class*="Navigation__autocompleteitemsWrapper"] {
+    margin-top: 4px !important;
+  }
+
+  html.mac-ru-enabled [class*="App__mainSection"] {
+    width: calc(100% - var(--mac-ru-sidebar-width)) !important;
+    top: 100px !important;
+  }
+
+  html.mac-ru-enabled [class*="MainHeadline-module__wrap"] {
+    top: 70px !important;
+  }
+
+  html.mac-ru-enabled [class*="MainHeadline-module__wrap"][class*="MainHeadline-module__homePage"] {
+    width: calc(100% - var(--mac-ru-sidebar-width)) !important;
+    max-width: calc(100% - var(--mac-ru-sidebar-width)) !important;
+  }
+
+  /* Non-homepage left sidebar (QuickActions / FutureAppointments) */
+  html.mac-ru-enabled [class*="App__leftSideMenu"],
+  html.mac-ru-enabled [class*="QuickActions__wrap"],
+  html.mac-ru-enabled [class*="QuickActions__btn"],
+  html.mac-ru-enabled [class*="FutureAppoitments__wrap"],
+  html.mac-ru-enabled [class*="FutureAppoitments__title"] {
+    width: var(--mac-ru-left-sidebar-width) !important;
+  }
+
+  html.mac-ru-enabled [class*="QuickActions__btn"] {
+    height: auto !important;
+    min-height: 54px;
+    padding: 12px 14px !important;
+    text-align: right !important;
+    white-space: normal !important;
+    line-height: 1.35;
+    font-size: 14px;
+  }
+
+  /* Non-homepage main content & sticky headline: reserve right sidebar + left sidebar + gutter */
+  html.mac-ru-enabled [class*="MainContent-module__wrap"]:not([class*="MainContent-module__homePage"]) {
+    width: calc(100% - var(--mac-ru-left-sidebar-width) - var(--mac-ru-left-gutter)) !important;
+  }
+
+  html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]):not([class*="minimized"]) {
+    width: calc(100% - var(--mac-ru-sidebar-width) - var(--mac-ru-left-sidebar-width) - var(--mac-ru-left-gutter)) !important;
+  }
+
+  html.mac-ru-enabled [class*="GlobalLoader__loaderWrapper"][class*="GlobalLoader__isHomePage"] {
+    right: var(--mac-ru-sidebar-width) !important;
+  }
+
+  html.mac-ru-enabled [class*="LoadingPage__mac_body_left_side"] {
+    width: calc(42vw - var(--mac-ru-sidebar-width)) !important;
+  }
+}
+
+/* Keep fixed sidebar alignment consistent across 1200px–1799px (avoids Maccabi's fragile 1671–1730px calc) */
+@media (min-width: 1200px) and (max-width: 1799px) {
+  html.mac-ru-enabled [class*="App__mainSection"]:not([class*="App__homePage"]) [class*="App__insideMainSection"] {
+    margin: 0 !important;
+  }
+
+  html.mac-ru-enabled [class*="App__leftSideMenu"] {
+    position: fixed !important;
+    top: 70px !important;
+    left: 30px !important;
+    float: none !important;
+  }
+
+  html.mac-ru-enabled [class*="MainContent-module__wrap"]:not([class*="MainContent-module__homePage"]) {
+    position: absolute !important;
+    right: 0 !important;
+    max-width: none !important;
+  }
+
+  html.mac-ru-enabled [class*="MainHeadline-module__wrap"] {
+    right: var(--mac-ru-sidebar-width) !important;
+    left: auto !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* Ultra-wide screens (>=1800px): widen centered container so 1070px content + 340px left sidebar + 60px gap fit cleanly */
+@media (min-width: 1800px) {
+  html.mac-ru-enabled [class*="App__mainSection"]:not([class*="App__homePage"]) [class*="App__insideMainSection"] {
+    max-width: calc(1070px + var(--mac-ru-left-sidebar-width) + var(--mac-ru-left-gutter)) !important;
+  }
+
+  html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]):not([class*="minimized"]) {
+    left: calc(var(--mac-ru-left-sidebar-width) + var(--mac-ru-left-gutter)) !important;
+    right: var(--mac-ru-sidebar-width) !important;
+  }
+}
+
+/*
+ * Unlock internal fixed widths inside #rightSideMenu so Russian labels actually use
+ * the expanded sidebar width instead of wrapping inside the original 175px/195px boxes.
+ */
+html.mac-ru-enabled #rightSideMenu [class*="App__scrollRegular"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="App__direction"],
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__wrapNav"],
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__autocompleteitemsWrapper"],
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__autocompletemaxHeight"],
+html.mac-ru-enabled #rightSideMenu [data-hook="InputAutoComplete"],
+html.mac-ru-enabled #rightSideMenu [data-hook="Expandable"] {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Single top-level clickable items (compact vertical height; original was 70px with absolute top: 23px) */
+html.mac-ru-enabled #rightSideMenu [class*="Clickable-module__clickable"],
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__clickableMenuBtn"] {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 40px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  margin-top: 0 !important;
+  margin-bottom: 2px !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Clickable-module__innerContent"] {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 6px 14px 6px 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Clickable-module__sideLine"],
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__sideLine"] {
+  height: 28px !important;
+  flex-shrink: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 8px !important;
+}
+
+/* Remove default white background on inactive sidebar markers and show a visible blue marker on hover */
+html.mac-ru-enabled #rightSideMenu [class*="Clickable-module__sideLine"]:not([class*="sideLinePass"]),
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__sideLine"]:not([class*="sideLinePass"]) {
+  background-color: transparent !important;
+  border-radius: 2px;
+  transition: background-color 0.12s ease;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Clickable-module__clickable"]:hover [class*="Clickable-module__sideLine"]:not([class*="sideLinePass"]),
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__expand"]:not([class*="Navigation__expandInnerContent"]):hover [class*="Navigation__sideLine"]:not([class*="sideLinePass"]) {
+  background-color: #6b9ee8 !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Clickable-module__text"] {
+  position: static !important;
+  top: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  padding-left: 10px !important;
+  padding-right: 6px !important;
+  text-align: left !important;
+  direction: ltr !important;
+  white-space: normal !important;
+  line-height: 1.3;
+}
+
+/* Accordion headers (compact vertical height; originally 60px + 5px margin + 175px inner cap) */
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__expand"]:not([class*="Navigation__expandInnerContent"]) {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 40px !important;
+  margin-top: 0 !important;
+  margin-bottom: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  direction: ltr !important;
+  gap: 8px;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  padding-left: 15px !important;
+  padding-right: 14px !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__expand"]:not([class*="Navigation__expandInnerContent"]) > [class*="Icon-module__wrapper"] {
+  width: auto !important;
+  min-width: 24px !important;
+  flex-shrink: 0 !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__expandInnerContent"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__lineAndText"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__buttonExpand"] {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 2px 6px 2px 10px !important;
+  text-align: left !important;
+  direction: ltr !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  line-height: 1.3 !important;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Highlight expanded accordion header so open parent sections stand out clearly */
+html.mac-ru-enabled #rightSideMenu [data-hook="Expandable"]:has(> .collapse.show) > [class*="Navigation__expand"]:not([class*="Navigation__expandInnerContent"]) {
+  background-color: #eef5ff !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 6px 6px 0;
+}
+
+html.mac-ru-enabled #rightSideMenu [data-hook="Expandable"]:has(> .collapse.show) > [class*="Navigation__expand"]:not([class*="Navigation__expandInnerContent"]) [class*="Navigation__sideLine"] {
+  position: relative;
+  z-index: 1;
+}
+
+html.mac-ru-enabled #rightSideMenu [data-hook="Expandable"]:has(> .collapse.show) > [class*="Navigation__expand"]:not([class*="Navigation__expandInnerContent"]) [class*="Navigation__buttonExpand"] {
+  font-weight: 600 !important;
+  color: #0d47a1 !important;
+}
+
+/* Clear visual tree hierarchy for expanded submenu lists (no blue backdrop; seamless vertical guide line on left) */
+html.mac-ru-enabled #rightSideMenu [data-hook="Expandable"] > .collapse {
+  background-color: transparent !important;
+  margin: -8px 8px 6px 16px !important;
+  padding: 10px 0 4px 0 !important;
+  border-right: none !important;
+  border-left: 2px solid #c3d8f7 !important;
+  border-radius: 0;
+}
+
+/* Submenu items (compact vertical height + indentation + clear active branch indicator on left) */
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navItem"] [class*="Navigation__pass"] {
+  display: none !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navItem"] {
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  direction: ltr !important;
+  margin: 1px 0 !important;
+  padding: 2px 8px 2px 16px !important;
+  border-radius: 0 6px 6px 0;
+  transition: background-color 0.12s ease;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navItem"]:hover {
+  background-color: rgba(13, 71, 161, 0.06) !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navItem"][class*="Navigation__active"] {
+  background-color: #e4effd !important;
+  border-right: none !important;
+  border-left: 3px solid #0d47a1 !important;
+  margin-right: 2px !important;
+  margin-left: -2px !important;
+  padding-left: 20px !important;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navItem"][class*="Navigation__active"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: auto;
+  top: 50%;
+  width: 8px;
+  height: 2px;
+  background-color: #0d47a1;
+  transform: translateY(-50%);
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navLink"] {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 4px 10px 4px 4px !important;
+  text-align: left !important;
+  direction: ltr !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  line-height: 1.3 !important;
+  font-size: 13.5px !important;
+  color: #334155;
+}
+
+html.mac-ru-enabled #rightSideMenu [class*="Navigation__navItem"][class*="Navigation__active"] [class*="Navigation__navLink"] {
+  font-weight: 600 !important;
+  color: #0d47a1 !important;
+}
+
+/* Widen "My Doctor" header dropdown label so "Доктор Имя Фамилия" is not truncated at 150px */
+html.mac-ru-enabled [class*="DoctorDetails__textToDisplayclassname"] {
+  max-width: 320px !important;
+  width: auto !important;
+}
+
+html.mac-ru-enabled [class*="DoctorDetails__wrapText"],
+html.mac-ru-enabled [class*="DoctorDetails__dropdownToggle"] {
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* Make the Homepage top doctor strip more compact vertically */
+html.mac-ru-enabled [class*="Lobby__mainHeadlineScrollable"] {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+html.mac-ru-enabled [class*="Lobby__mainHeadlineScrollable"] [class*="Header__wrap"] {
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
+
+/* Reduce vertical margin around the Homepage quick-actions icon strip & align body flush to tabs */
+html.mac-ru-enabled [class*="Carusel__wrap"] {
+  margin-top: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+@media (min-width: 1200px) {
+  html.mac-ru-enabled [class*="MainBody-module__homePage"][class*="Lobby__mainBody"] {
+    margin-top: 256px !important;
+  }
+}
+
+/* LTR alignment for all non-homepage MainHeadline headers, descriptions & filter bars */
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]),
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="MainHeadline-module__scrollable"],
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="Headline-module__h1"],
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="FilterFutureAppointments__wrapper"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled [class*="FutureAppointments__secondaryTitle"] {
+  padding-left: 0 !important;
+  padding-right: 5px !important;
+}
+
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"] div:has(> [class*="FutureAppointments__secondaryTitle"]) > button {
+  margin-left: 0 !important;
+}
+
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="Dropdown-module__label"],
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="Filter-module__label"] {
+  margin-left: 0 !important;
+  margin-right: 12px !important;
+}
+
+/* Fix TestsResults & LabResult headers in LTR: move absolute RTL-left action bars to the right & align left column cleanly */
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="TestsResults__lobbyHeaderBtns"],
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="AddTestToFollow__addTestBtn"],
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="SavePrint__generalDetailsUL"] {
+  left: auto !important;
+  right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 30px !important;
+  z-index: 15 !important;
+}
+
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="SavePrint__generalDetailsUL"] {
+  top: auto !important;
+  bottom: 58px !important;
+}
+
+html.mac-ru-enabled [class*="LabResult__scrollable"] {
+  height: auto !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__lobbyHeaderBtns"] [class*="Icon-module__wrapper"],
+html.mac-ru-enabled [class*="SavePrint__pipeDividerSavePrint"] [class*="Icon-module__wrapper"] {
+  margin-left: 0 !important;
+  margin-right: 6px !important;
+}
+
+html.mac-ru-enabled [class*="AddTestToFollow__addTestBtn"] [class*="AutoComplete-module__btnContent"] {
+  margin-right: 0 !important;
+  margin-left: 6px !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__headerScrollable"] {
+  align-items: flex-start !important;
+  height: auto !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__headerScrollable"] [class*="TestsResults__title"],
+html.mac-ru-enabled [class*="LabResult__scrollable"] [class*="LabResult__title"] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__headerScrollable"] [class*="AddNameAndId__wrapFromLobby"],
+html.mac-ru-enabled [class*="LabResult__AddNameAndIdWrap"] [class*="AddNameAndId__mainWrap"] {
+  margin: 4px 0 !important;
+}
+
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="AddNameAndId__memberName"] {
+  margin-left: 0 !important;
+  margin-right: 8px !important;
+}
+
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="AddNameAndId__memberID"] {
+  margin-right: 0 !important;
+  margin-left: 8px !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__headerScrollable"] [class*="TestsResults__subTitle"],
+html.mac-ru-enabled [class*="LabResult__scrollable"] [class*="LabResult__subTitle"] {
+  margin: 4px 0 0 !important;
+}
+
+html.mac-ru-enabled [class*="LabResult__noLeftPadd"] {
+  padding-right: 0 !important;
+}
+
+html.mac-ru-enabled [class*="GeneralDetails__generalDetails"] > .d-flex {
+  gap: 10px;
+}
+
+html.mac-ru-enabled [class*="GeneralDetails__generalDetails"] .ms-3 {
+  margin-left: 0 !important;
+}
+
+html.mac-ru-enabled [class*="GeneralDetails__generalDetails"] .ms-2 {
+  margin-left: 0 !important;
+  margin-right: 4px !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__headerT"] [class*="MainHeadline-module__fixable"] {
+  margin-top: 8px !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__tabsWrap"] li:first-child,
+html.mac-ru-enabled [class*="LabResult__tab"] li:first-child {
+  margin-left: 0 !important;
+}
+
+html.mac-ru-enabled [class*="TestsResults__tabsWrap"] li:first-child a,
+html.mac-ru-enabled [class*="LabResult__tab"] li:first-child a {
+  padding-left: 0 !important;
+}
+
+@media (min-width: 1200px) {
+  /* Sync sticky lab panel section headers with -20px shifted LabResult header */
+  html.mac-ru-enabled [class*="LabResult"][class*="ResultsRow__title12blue"],
+  html.mac-ru-enabled [class*="ResultsRow__title12blue"][class*="LabResult"] {
+    top: 271px !important;
+  }
+}
+
+/* Translate CSS ::before label on lab result comparison button */
+html.mac-ru-enabled button[class*="ResultsRow__compair"]::before {
+  content: "Подробнее и сравнение" !important;
+}
+
+/* Non-bold toggle style for "показать ещё..." / "скрыть" on lab result notes */
+html.mac-ru-enabled [class*="ResultRowContent__readMore"] {
+  font-weight: 400 !important;
+}
+
+/* Left-align long descriptive Russian paragraphs inside ExpandableReadMore blocks */
+html.mac-ru-enabled [class*="ExpandableReadMore-module__longText"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Compact login footer links so all items fit cleanly on one line (mac.maccabi4u.co.il) */
+html.mac-ru-enabled .loginDiv footer ul {
+  width: auto !important;
+  max-width: calc(100% - 24px) !important;
+  gap: 6px 10px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 12px !important;
+}
+
+html.mac-ru-enabled .loginDiv footer ul li {
+  margin: 0 !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+}
+
+html.mac-ru-enabled .loginDiv footer ul li:empty {
+  display: none !important;
+}
+
+/* 60-minute session countdown pill in the top blue header bar (online.maccabi4u.co.il) */
+#mac-ru-session-timer {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--mac-ru-font-stack, "Segoe UI Variable Text", "Segoe UI", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  contain: layout style paint;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#mac-ru-session-timer:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+#mac-ru-session-timer:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+#mac-ru-session-timer.is-warning {
+  background: rgba(245, 158, 11, 0.28);
+  border-color: rgba(253, 224, 71, 0.75);
+  color: #fef9c3;
+}
+
+#mac-ru-session-timer.is-danger {
+  background: rgba(239, 68, 68, 0.34);
+  border-color: rgba(252, 165, 165, 0.85);
+  color: #fee2e2;
+}
+
+@media (max-width: 1199.98px) {
+  #mac-ru-session-timer {
+    display: none;
+  }
+}
+
+/* Compact ModalMultiMessages popup: hide verbose header notice and auto-size modal to content */
+html.mac-ru-enabled [class*="ModalMultiMessages-module__modalClassName"] {
+  width: 500px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+}
+
+html.mac-ru-enabled [class*="ModalMultiMessages-module__modalClassName"] .modal-content {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 24px !important;
+}
+
+html.mac-ru-enabled [class*="ModalMultiMessages-module__modalClassName"] .modal-body {
+  height: auto !important;
+  padding: 0 !important;
+}
+
+html.mac-ru-enabled [class*="ModalMultiMessages-module__wrapHeader"] {
+  background: transparent !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 10px 16px 0 !important;
+}
+
+html.mac-ru-enabled [class*="ModalMultiMessages-module__primaryHeaderText"],
+html.mac-ru-enabled [class*="ModalMultiMessages-module__secondaryHeaderText"] {
+  display: none !important;
+}
+
+html.mac-ru-enabled [class*="ModalMultiMessages-module__wrapOneItem"] {
+  max-height: 60vh !important;
+}
+
+html.mac-ru-enabled [class*="ReadStatusCountersTable__text"] {
+  direction: ltr !important;
+}
+
+/* ==========================================================================
+ * Modernized Medical Request / Doctor Message Cards (communicationWithDoctor)
+ * - Elevates the expanded card with clear header/body separation
+ * - Replaces harsh grey horizontal borders with clean soft-bordered panels
+ * - Turns plain status text into a scannable pill badge
+ * - Upgrades PDF / document action buttons and the patient-request quote box
+ * ========================================================================== */
+
+/* Fix misleading cursor: pointer inherited onto non-clickable expanded card bodies */
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"],
+html.mac-ru-enabled [class*="LazyLoading-module__listitem"] [class*="Expandable-module__wrap"].collapse {
+  cursor: default !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] a,
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] button,
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [role="button"]:not([class*="noClickable"]),
+html.mac-ru-enabled [class*="LazyLoading-module__listitem"] [class*="Expandable-module__wrap"].collapse a,
+html.mac-ru-enabled [class*="LazyLoading-module__listitem"] [class*="Expandable-module__wrap"].collapse button {
+  cursor: pointer !important;
+}
+
+/* Status pill badge ("Получен ответ", "Ожидает рассмотрения", etc.) on both collapsed & open cards */
+html.mac-ru-enabled [class*="TimeLineItems__status"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 10px !important;
+  margin-right: 10px !important;
+  border-radius: 999px !important;
+  background-color: #e6f4ea !important;
+  color: #137333 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__status"]:empty {
+  display: none !important;
+}
+
+/* Remove vertical bar divider next to status pill if present via pseudo-element */
+html.mac-ru-enabled [class*="TimeLineItems__status"]::before,
+html.mac-ru-enabled [class*="TimeLineItems__status"]::after {
+  display: none !important;
+}
+
+/* Elevated expanded card container */
+html.mac-ru-enabled [class*="TimeLineItems__open"] {
+  background: #ffffff !important;
+  border: 1px solid #cfe0f7 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 22px rgba(13, 71, 161, 0.08) !important;
+  margin: 10px 0 14px !important;
+  overflow: hidden !important;
+}
+
+/* Clickable card header inside expanded card: tinted top bar clearly distinct from body */
+html.mac-ru-enabled [class*="TimeLineItems__open"] > [class*="Expandable-module__wrap"]:first-child {
+  background: #f6faff !important;
+  border-bottom: 1px solid #e2ecf9 !important;
+  transition: background-color 0.15s ease;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__open"] > [class*="Expandable-module__wrap"]:first-child:hover {
+  background: #edf5ff !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__open"] > [class*="Expandable-module__wrap"]:first-child [class*="TimeLineItem-module__wrap"] {
+  padding: 14px 0 14px !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__open"] > [class*="Expandable-module__wrap"]:first-child .line {
+  display: none !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__open"] [class*="TimeLineItem-module__header"] {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #0f294a !important;
+}
+
+/* Expanded response body container */
+html.mac-ru-enabled [class*="TimeLineItems__open"] [class*="TimeLineItems__collapsible"] {
+  margin: 0 !important;
+  padding: 14px 24px 18px !important;
+  background: #ffffff !important;
+}
+
+/* Remove 400px width cap on doctor response disclaimer & refine typography */
+html.mac-ru-enabled [class*="DoctorDisclaimerResponse__wrap"],
+html.mac-ru-enabled [class*="DoctorDisclaimerResponse__clamped"] {
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="DoctorDisclaimerResponse__wrap"] {
+  margin: 0 0 12px !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+}
+
+/* Documents / Approvals / Drugs / Referrals panel: clean inner card instead of harsh grey lines */
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="VisitSummary__wrap"] {
+  border: 1px solid #e2ecf8 !important;
+  border-radius: 10px !important;
+  background: #fafcff !important;
+  padding: 14px 18px !important;
+  margin: 0 0 12px !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="ApprovalsResponse__wrapExpandable"],
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="DrugsResponse__wrapExpandable"],
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="ReferralsResponse__wrapExpandable"],
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="PrescriptionsResponse__wrapExpandable"] {
+  border-top: none !important;
+  border-bottom: 1px solid #e6eef8 !important;
+  padding: 0 0 10px !important;
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="ApprovalsResponse__wrapClickable"],
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="DrugsResponse__wrapClickable"],
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="ReferralsResponse__wrapClickable"],
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="PrescriptionsResponse__wrapClickable"] {
+  margin-bottom: 8px !important;
+}
+
+/* Subtle muted legal footer note inside the documents panel */
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="VisitSummary__extraInfo"] {
+  margin: 10px 0 0 !important;
+  font-size: 12.5px !important;
+  color: #64748b !important;
+}
+
+/* Upgraded PDF / document action buttons inside response panel */
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="VisitSummary__wrap"] button:not([class*="wrapClickable"]) {
+  background-color: #eef5ff !important;
+  border: 1px solid #bdd6fb !important;
+  color: #0d47a1 !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="VisitSummary__wrap"] button:not([class*="wrapClickable"]):hover {
+  background-color: #dcebff !important;
+  border-color: #7fb0f7 !important;
+}
+
+/* Original patient request quote box: rounded modern card with blue accent stripe */
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="PatientRequest__wrap"] {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled [class*="TimeLineItems__collapsible"] [class*="PatientRequest__wrapDetails"] {
+  background: #f3f7fc !important;
+  border: 1px solid #dce8f8 !important;
+  border-right: 3px solid #3b82f6 !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  margin: 0 !important;
+}
+
+/* NewAppointmentLobby cards: tighter title line-height & flexible card height so subtitle never collides with button */
+html.mac-ru-enabled [class*="NewAppointmentLobby__cardTitle"] {
+  line-height: 1.25 !important;
+  font-size: 15px !important;
+  margin-bottom: 6px !important;
+}
+
+html.mac-ru-enabled [class*="NewAppointmentLobby__cards"] > div {
+  height: auto !important;
+  min-height: 306px !important;
+  padding-bottom: 20px !important;
+}
+
+/* NewAppointment PickType / PickTime: move absolute RTL-left Back button to the right in LTR headline */
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) button[class*="PickType__goBackBtn"] {
+  left: auto !important;
+  right: 10px !important;
+  z-index: 15 !important;
+}
+
+html.mac-ru-enabled [role="main"] button.btn[class*="ButtonPickerWithDisableDesc-module__button"],
+html.mac-ru-enabled main button.btn[class*="ButtonPickerWithDisableDesc-module__button"],
+html.mac-ru-enabled button.btn[class*="ButtonPickerWithDisableDesc-module__button"][role="radio"] {
+  height: auto !important;
+  min-height: 60px !important;
+  max-height: none !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* ==========================================================================
+ * Serguide (/serguide/) — Unified Cyrillic typography, 1450px desktop container
+ * and layout fixes (search form, footer grid, popup modals, results cards)
+ * ========================================================================== */
+
+/* Replace Hebrew-only "Medium" / "Heebo" webfonts that fall back to Times New Roman for Cyrillic */
+html.mac-ru-enabled #app :is(
+  body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, ul, th, td, label, button, input, select, textarea, strong, b, small
+) {
+  font-family: var(--mac-ru-font-stack) !important;
+}
+
+@media (min-width: 1200px) {
+  html.mac-ru-enabled #app .container.searchPageBg,
+  html.mac-ru-enabled #app .container.bgNone,
+  html.mac-ru-enabled #app .container.homeContainer,
+  html.mac-ru-enabled #app .container.marginAuto {
+    width: 1450px !important;
+    max-width: calc(100vw - 32px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Serguide Home (/serguide/heb/home/): full-width search bar & flexible non-overflowing category cards */
+html.mac-ru-enabled #app .homeContainer .searchbWrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 30px 28px !important;
+}
+
+html.mac-ru-enabled #app .homeContainer .cellesenseInputContainerNew {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+html.mac-ru-enabled #app .homeContainer .cellesenseInputContainerNew input {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled #app .homeContainer .linkCardListWrapper {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 30px 24px !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+
+html.mac-ru-enabled #app .homeContainer .singleLinkCardCommon {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 18px 14px 16px !important;
+  box-sizing: border-box !important;
+}
+
+html.mac-ru-enabled #app .homeContainer .singleLinkCardBig {
+  min-height: 185px !important;
+}
+
+html.mac-ru-enabled #app .homeContainer .singleLinkCardSmall {
+  min-height: 140px !important;
+}
+
+/* Prevent clipping on floating physiotherapy note badge */
+html.mac-ru-enabled .searchNote {
+  height: auto !important;
+  min-height: 80px !important;
+  overflow: visible !important;
+}
+
+/* Fix bottom category links grid (prevent vertical clipping of 2-line Russian labels & column collisions) */
+html.mac-ru-enabled #app .footerchapterLinksWrap {
+  height: auto !important;
+  min-height: 195px !important;
+  padding: 20px 30px 28px !important;
+}
+
+html.mac-ru-enabled #app .footerchapterLinksChunk {
+  height: auto !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+  margin-bottom: 14px !important;
+}
+
+html.mac-ru-enabled #app .footerchapterLinksChunk:last-child {
+  margin-bottom: 0 !important;
+}
+
+html.mac-ru-enabled #app .footerchapterSingleLink {
+  height: auto !important;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 4px 6px !important;
+}
+
+html.mac-ru-enabled #app .footerchapterLinkText {
+  line-height: 1.3 !important;
+  white-space: normal !important;
+}
+
+/* Fix "К списку" popup modal action buttons ("Очистить" / "Продолжить" clipping & vertical stacking) */
+html.mac-ru-enabled #app .popUp .clearShowSearchFields {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+html.mac-ru-enabled #app .popUp .clearShowSearchFields .clearSearchFields,
+html.mac-ru-enabled #app .popUp .clearShowSearchFields .showSearch {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+  width: auto !important;
+  min-width: 115px !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 9px 22px !important;
+  white-space: nowrap !important;
+}
+
+/* Hide uninformative availability disclaimer & standard shelter ("мамад") notice on serguide cards */
+html.mac-ru-enabled #app .zimunDisclaimerSearch,
+html.mac-ru-enabled #app [class*="zimunDisclaimer"],
+html.mac-ru-enabled #app .docResualt li.boldComment-green:has(img[alt*="ממוגן"]) {
+  display: none !important;
+}
+
+/* Floating original-Hebrew tooltip on hover over transliterated doctor/specialist names */
+#mac-ru-name-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #0f294a;
+  color: #ffffff;
+  font-family: var(--mac-ru-font-stack, "Segoe UI Variable Text", "Segoe UI", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  direction: rtl;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+#mac-ru-name-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Serguide search results: left-aligned LTR filter sidebar, results header, sort bar & specialist cards */
+html.mac-ru-enabled #app .docFiltering {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docFiltering .lblRadio {
+  float: left !important;
+  direction: ltr !important;
+  text-align: left !important;
+  margin: 5px 0 5px 25px !important;
+}
+
+html.mac-ru-enabled #app .docFiltering .lblRadio .checkmarkCheckbox {
+  right: auto !important;
+  left: -25px !important;
+}
+
+html.mac-ru-enabled #app .docFiltering .lblRadio .rightFilterImage {
+  margin-left: 0 !important;
+  margin-right: 6px !important;
+}
+
+html.mac-ru-enabled #app .titleResualtsWrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  direction: ltr !important;
+  text-align: left !important;
+  padding: 10px 16px 10px 44px !important;
+  background-position: 14px center !important;
+}
+
+html.mac-ru-enabled #app .titleResualtsBox {
+  direction: ltr !important;
+  text-align: left !important;
+  width: auto !important;
+  flex: 1 1 auto !important;
+}
+
+html.mac-ru-enabled #app .titleResualtsTxtIcon {
+  float: none !important;
+  flex-shrink: 0 !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #app .filteringResWrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  float: none !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .filteringRes {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  float: none !important;
+  width: auto !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .filteringResTitle {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+html.mac-ru-enabled #app .filteringResTypesWrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  float: none !important;
+  width: auto !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #app .filteringResTypes {
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 12px 0 0 !important;
+  border-left: none !important;
+  border-right: 1px solid #cfd8e3 !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+html.mac-ru-enabled #app .filteringResTypes:last-child {
+  padding-right: 0 !important;
+  border-right: none !important;
+}
+
+html.mac-ru-enabled #app .filteringResBtnWrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  float: none !important;
+  width: auto !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #app .filteringResBtn {
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled #app .docResualtWrap,
+html.mac-ru-enabled #app .docResualt,
+html.mac-ru-enabled #app .docResualtDetails {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docResualt > .col-md-6 {
+  float: left !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docResualt .iconForUser {
+  float: left !important;
+  margin: 3px 16px 0 0 !important;
+}
+
+html.mac-ru-enabled #app .docResualt .docResualtTitleList {
+  float: left !important;
+  width: calc(100% - 56px) !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docResualt .docPropSubTitle ul,
+html.mac-ru-enabled #app .docResualt .commentToRight,
+html.mac-ru-enabled #app .docResualt .docResualtList ul,
+html.mac-ru-enabled #app .docResualtDetails .sectionDoc ul {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docResualt .boldComment {
+  direction: ltr !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+}
+
+html.mac-ru-enabled #app .docResualt .docResualtList ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px 18px !important;
+}
+
+html.mac-ru-enabled #app .docResualt .docResualtList li {
+  float: none !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docResualt .showBold {
+  float: none !important;
+  width: auto !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .docResualt .showBoldImg {
+  float: none !important;
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled #app .docResualtDetails .docPropInnerWrap {
+  float: left !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+@media (min-width: 992px) {
+  html.mac-ru-enabled #app .docResualtDetails {
+    display: flex !important;
+    align-items: stretch !important;
+  }
+
+  html.mac-ru-enabled #app .docResualtDetails .docPropInnerWrap {
+    float: none !important;
+    border-left: none !important;
+    border-right: 1px solid #e2e6ec !important;
+    padding: 10px 18px !important;
+  }
+
+  html.mac-ru-enabled #app .docResualtDetails .docPropInnerWrap:first-child {
+    padding-left: 10px !important;
+  }
+
+  html.mac-ru-enabled #app .docResualtDetails .docPropInnerWrap:last-child {
+    border-right: none !important;
+    padding-right: 10px !important;
+  }
+
+  html.mac-ru-enabled #app .docResualtDetails .docPropInnerWrap::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+/* Search results & specialist cards: "Записаться" button, contact rows, nearest-slot rows & sort BiDi */
+html.mac-ru-enabled a.newShowSearch.showSearch,
+html.mac-ru-enabled #app .docPropInnerWrap .showSearch,
+html.mac-ru-enabled #app .docResualtDetails .showSearch {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 110px !important;
+  max-width: none !important;
+  padding: 6px 16px !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled #app .contactDetailsWrap:not(.flx-row) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 2px 10px !important;
+  float: none !important;
+  width: 100% !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #app .contactDetailsWrap:not(.flx-row) .contactDetailsTxt {
+  float: none !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .contactDetailsWrap:not(.flx-row) .contactDetailsAns {
+  float: none !important;
+  width: auto !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-align: right !important;
+}
+
+html.mac-ru-enabled #app .orderButtonGap .dspFlex > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  margin-bottom: 4px !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled #app .orderButtonGap .contactDetailsTxt.flx-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  float: none !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled #app .orderButtonGap .contactDetailsTxt.flx-row img.pl-8 {
+  padding-left: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+html.mac-ru-enabled #app .orderButtonGap .contactDetailsAns.flx-row {
+  float: none !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  direction: rtl !important;
+}
+
+/* Preserve intentional line breaks in multi-line translations */
+html.mac-ru-enabled [data-mac-ru-multiline="1"] {
+  white-space: pre-line !important;
+}
+
+/* Prevent multi-line Russian labels inside modal action buttons from clipping */
+html.mac-ru-enabled [role="dialog"] button,
+html.mac-ru-enabled .modal button {
+  height: auto !important;
+  min-height: 40px;
+  line-height: 1.25 !important;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Remove fixed 170px width limit on NewRequest file attachment buttons */
+html.mac-ru-enabled [class*="uploadFile__filesAttachmentContainer"] [class*="uploadFile__addfirstbtnclass"],
+html.mac-ru-enabled [class*="uploadFile__filesAttachmentContainer"] [class*="uploadFile__add"][class*="btn" i] {
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* Russian specialty search suggestion dropdown on serguide/heb/doctors/ */
+#mac-ru-specialty-dropdown {
+  position: absolute;
+  z-index: 999999;
+  background: #ffffff;
+  border: 1px solid #c5d6f0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 52, 120, 0.16);
+  max-height: 300px;
+  overflow-y: auto;
+  contain: layout style paint;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--mac-ru-font-stack, "Segoe UI Variable Text", "Segoe UI", "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif);
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+#mac-ru-specialty-dropdown[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  z-index: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mac-ru-specialty-dropdown {
+    translate: 0 0;
+    transition: opacity 0.12s ease, translate 0.12s ease;
+  }
+
+  @starting-style {
+    #mac-ru-specialty-dropdown:popover-open,
+    #mac-ru-specialty-dropdown:not([popover]):not([hidden]) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+
+    #mac-ru-specialty-dropdown[data-placement="top"]:popover-open,
+    #mac-ru-specialty-dropdown[data-placement="top"]:not([popover]):not([hidden]) {
+      translate: 0 4px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    #mac-ru-specialty-dropdown:popover-open,
+    #mac-ru-specialty-dropdown:not([popover]):not([hidden]) {
+      opacity: 0;
+    }
+  }
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f4fa;
+  transition: background-color 0.1s ease;
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-option:last-child {
+  border-bottom: none;
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-option.is-active,
+#mac-ru-specialty-dropdown .mac-ru-spec-option:hover {
+  background: #eef5ff;
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-ru {
+  font-size: 14px;
+  font-weight: 500;
+  color: #162b4d;
+  direction: ltr;
+  text-align: right;
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-he {
+  font-size: 11px;
+  color: #6b7c99;
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-cross {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e8f1ff;
+  color: #0d47a1;
+  font-size: 11px;
+  font-weight: 500;
+  direction: ltr;
+  text-align: right;
+}
+
+#mac-ru-specialty-dropdown .mac-ru-spec-empty {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #6b7c99;
+  direction: ltr;
+  text-align: right;
+}
+
+/* Russian sidebar navigation search results overlay ("Поиск по разделам") */
+#mac-ru-nav-search-results {
+  position: fixed;
+  z-index: 9999;
+  background: #ffffff;
+  border-top: 1px solid #e6eef8;
+  overflow-y: auto;
+  contain: layout style paint;
+  padding: 6px 0 24px;
+  box-sizing: border-box;
+  direction: ltr;
+  font-family: var(--mac-ru-font-stack, "Segoe UI Variable Text", "Segoe UI", "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif);
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+@starting-style {
+  #mac-ru-nav-search-results:not([hidden]) {
+    opacity: 0;
+  }
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 14px 9px 18px;
+  border: none;
+  border-left: 3px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-option.is-active,
+#mac-ru-nav-search-results .mac-ru-nav-option:hover {
+  background: #eef5ff;
+  border-left-color: #0d47a1;
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #162b4d;
+  direction: ltr;
+  text-align: left;
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-option.is-active .mac-ru-nav-title,
+#mac-ru-nav-search-results .mac-ru-nav-option:hover .mac-ru-nav-title {
+  color: #0d47a1;
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-section {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: #64748b;
+  direction: ltr;
+  text-align: left;
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-mark {
+  background: #dbeafe;
+  color: #0d47a1;
+  font-weight: 600;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+#mac-ru-nav-search-results .mac-ru-nav-empty {
+  padding: 20px 18px;
+  font-size: 13.5px;
+  color: #64748b;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Maccabi Tivi Online (tivi.maccabi4u.co.il/tontv/) — full LTR layout & unified Cyrillic typography */
+html.mac-ru-enabled.mac-ru-tivi,
+html.mac-ru-enabled.mac-ru-tivi body {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi :is(
+  body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, th, td, label, button, input, select, textarea, strong, small, b
+) {
+  font-family: var(--mac-ru-font-stack) !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .sm-rtl,
+html.mac-ru-enabled.mac-ru-tivi .dropdown-menu,
+html.mac-ru-enabled.mac-ru-tivi .offcanvas,
+html.mac-ru-enabled.mac-ru-tivi .modal,
+html.mac-ru-enabled.mac-ru-tivi .priceListTable,
+html.mac-ru-enabled.mac-ru-tivi .treatmentItem,
+html.mac-ru-enabled.mac-ru-tivi .pHeader,
+html.mac-ru-enabled.mac-ru-tivi footer {
+  direction: ltr !important;
+  text-align: left;
+}
+
+html.mac-ru-enabled.mac-ru-tivi #navbarDropdown {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px;
+  direction: ltr !important;
+  white-space: nowrap !important;
+}
+
+/* Keep user dropdown menu inside the right viewport edge in LTR */
+html.mac-ru-enabled.mac-ru-tivi .pHeader .dropdown-menu {
+  left: auto !important;
+  right: 0 !important;
+  top: 100% !important;
+  transform: none !important;
+  margin-top: 8px !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .pHeader .dropdown-menu::before,
+html.mac-ru-enabled.mac-ru-tivi .pHeader .dropdown-menu::after {
+  left: auto !important;
+  right: 28px !important;
+}
+
+/* Fix SmartMenus dropdown chevron ("Моя семья") in LTR */
+html.mac-ru-enabled.mac-ru-tivi #main-menu a {
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi #main-menu .sub-arrow {
+  left: auto !important;
+  right: auto !important;
+  margin-left: 8px !important;
+  margin-right: 0 !important;
+}
+
+/* Fix reservation intro paragraphs (override CMS inline direction: rtl) & consultation-expired banner */
+html.mac-ru-enabled.mac-ru-tivi section.reservation p {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi section.reservation > p[style*="006837"] {
+  display: flow-root !important;
+  margin: 16px 0 24px !important;
+  padding: 16px 20px !important;
+  background: #f0f9f4 !important;
+  border: 1px solid #c6e8d5 !important;
+  border-left: 4px solid #006837 !important;
+  border-radius: 10px !important;
+  line-height: 1.5 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi section.reservation > p[style*="006837"] a {
+  display: inline-block !important;
+  margin-top: 6px !important;
+  padding: 6px 14px !important;
+  background: #006837 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi section.reservation > p[style*="006837"] a:hover {
+  background: #00522b !important;
+}
+
+/* FutureAppointments / PastAppointments LTR polish */
+html.mac-ru-enabled.mac-ru-tivi a.showHistory {
+  float: right !important;
+  left: auto !important;
+  right: 0 !important;
+  margin-left: 16px !important;
+  margin-right: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .item .head .accordion-button {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .item .head .time {
+  border-left: none !important;
+  border-right: 1px solid #d7e2ea !important;
+  padding-left: 0 !important;
+  padding-right: 14px !important;
+  margin-left: 0 !important;
+  margin-right: 14px !important;
+}
+
+/* Pricelist LTR polish */
+html.mac-ru-enabled.mac-ru-tivi .macabiList li {
+  padding-right: 0 !important;
+  padding-left: 28px !important;
+  background-position: left 3px !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .priceListTable tbody td:first-child .btn-link {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+/* Footer contact strip LTR alignment */
+html.mac-ru-enabled.mac-ru-tivi footer .contactText p {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin-left: 24px !important;
+  margin-right: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi footer .contactText a.call {
+  margin: 0 10px 0 0 !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi footer .contactText a.instagram,
+html.mac-ru-enabled.mac-ru-tivi footer .contactText a.facebook {
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi #prefSettings.offcanvas,
+html.mac-ru-enabled.mac-ru-tivi .prefSettings.offcanvas {
+  width: 490px !important;
+  max-width: 100vw !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-header h2,
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-title {
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 12px !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li .label,
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li label {
+  flex: 0 0 175px !important;
+  width: 175px !important;
+  min-width: 175px !important;
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li strong {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li input.form-control-plaintext {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li button.edit {
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  margin-left: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body ul li .errorText {
+  flex: 1 0 100% !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body .form-switch {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body .form-switch .form-check-label {
+  flex: 1 1 auto !important;
+  padding-right: 8px !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body .form-switch .form-check-input {
+  flex: 0 0 auto !important;
+  float: none !important;
+  margin: 0 0 0 34px !important;
+  position: relative !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body .form-switch .form-check-input::after {
+  content: "Нет" !important;
+  transform: translate(-32px, -2px) !important;
+  font-size: 13px !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .prefSettings .offcanvas-body .form-switch .form-check-input:checked::after {
+  content: "Да" !important;
+}
+
+html.mac-ru-enabled.mac-ru-tivi .priceListTable[data-plan="base"] tr:first-child th:nth-child(2)::before,
+html.mac-ru-enabled.mac-ru-tivi .priceListTable[data-plan="silver"] tr:first-child th:nth-child(3)::before,
+html.mac-ru-enabled.mac-ru-tivi .priceListTable[data-plan="gold"] tr:first-child th:nth-child(4)::before,
+html.mac-ru-enabled.mac-ru-tivi .priceListTable[data-plan="my"] tr:first-child th:nth-child(5)::before {
+  content: "Ваша цена" !important;
+}
+
+/* Maccabi Dent (maccabi-dent.com) — Cyrillic typography & UI polish (preserves FontAwesome .fa icons) */
+html.mac-ru-enabled.mac-ru-dent :is(
+  body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, th, td, label, button, input, select, textarea, strong, small, b
+):not(.fa):not([class*="fa-"]) {
+  font-family: var(--mac-ru-font-stack) !important;
+}
+
+html.mac-ru-enabled.mac-ru-dent .wpcf7-spinner::after {
+  content: "Подождите..." !important;
+}
+
+/* Prevent overlapping Russian labels under top-left circular header icons */
+html.mac-ru-enabled.mac-ru-dent header nav.icons-menu a.item-icon span.text {
+  white-space: normal !important;
+  width: 96px !important;
+  font-size: 12.5px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+
+/* Keep "У меня есть гражданство Израиля" on one line & fix tooltip BiDi */
+html.mac-ru-enabled.mac-ru-dent .acceptance-with-tooltip .wpcf7-list-item-label {
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-dent .acceptance-with-tooltip .tooltiptext {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Fix footer overlapping columns caused by theme's absolute-positioned .last_remote items */
+html.mac-ru-enabled.mac-ru-dent footer [data-equalizer-watch] {
+  height: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-dent footer nav.links li.last_remote {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  width: auto !important;
+  margin-top: 14px !important;
+}
+
+html.mac-ru-enabled.mac-ru-dent footer nav.links li.last_remote .sub-menu {
+  width: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-dent footer nav.links a {
+  line-height: 1.35 !important;
+}
+
+html.mac-ru-enabled.mac-ru-dent footer nav.links li.last_remote > a,
+html.mac-ru-enabled.mac-ru-dent footer nav.links li.last_remote .sub-menu a {
+  font-size: 15px !important;
+}
+
+/* Maccabi Pharm (maccabipharm.maccabi4u.co.il) — Cyrillic typography & menu/navigation polish */
+html.mac-ru-enabled.mac-ru-pharm :is(
+  body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, th, td, label, button, input, select, textarea, strong, small, b
+):not([class*="slick-"]) {
+  font-family: var(--mac-ru-font-stack) !important;
+}
+
+/* Hide floating Commbox chat widget ("צ'אט עם מכבי פארם") */
+html.mac-ru-enabled.mac-ru-pharm #cb_pre_button_wrapper_ifrChat,
+html.mac-ru-enabled.mac-ru-pharm #divPreChatButton,
+html.mac-ru-enabled.mac-ru-pharm #cb_divChatIframe {
+  display: none !important;
+}
+
+/* Hide floating PharmAssist bot (<apo-bot>) until user clicks "Аптека → Фармацевт-бот" */
+html.mac-ru-enabled.mac-ru-pharm:not(.mac-ru-apobot-open) apo-bot {
+  display: none !important;
+}
+
+/* Make Maccabi Pharm header non-sticky (scrolls naturally with the page) */
+html.mac-ru-enabled.mac-ru-pharm [class*="main-module__root--"] {
+  margin-top: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="header-module__sticky--"] {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin-bottom: 0 !important;
+}
+
+/* Unstick "Рецепты к заказу" sub-header that was hardcoded to top: 196px below the old fixed header */
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__titleContainer--"] {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 0 16px !important;
+  background: transparent !important;
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__prescriptionUpload"] h4 {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Top blue benefits bar: keep delivery text + policy link in natural LTR reading order */
+html.mac-ru-enabled.mac-ru-pharm [class*="servicesProvided-module__servicesHolder"] {
+  padding: 0 1.25rem !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="servicesProvided-module__services"] {
+  white-space: nowrap !important;
+  font-size: 13.5px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="servicesProvided-module__wrap"] {
+  direction: ltr !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="servicesProvided-module__link"] {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Header toolbar: search input & cart button flexible width */
+html.mac-ru-enabled.mac-ru-pharm [class*="searchField-module__input"] {
+  min-width: 310px !important;
+  direction: ltr !important;
+  text-align: left !important;
+  padding-left: 52px !important;
+  padding-right: 16px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="cartTrigger-module__trigger--"] {
+  width: auto !important;
+  min-width: 127px !important;
+  padding: 0 14px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="cartTrigger-module__triggerText"] {
+  white-space: nowrap !important;
+}
+
+/* Main navigation bar & dropdowns */
+html.mac-ru-enabled.mac-ru-pharm [class*="megaMenu-module__megaMenu--"] {
+  gap: 32px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="megaMenuItem-module__megaMenuItem--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="megaMenu-module__cover--"] {
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="megaMenuItem-module__megaMenuItemVisibleActions"] > div {
+  max-width: 340px !important;
+  min-width: max-content !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="megaMenu-module__heading--"] {
+  white-space: nowrap !important;
+}
+
+/* Mega-menu ("Категории") 3-level columns: allow long Russian category labels to wrap cleanly */
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__link--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__linkActive--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__linkMiddle--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__linkLast--"] {
+  white-space: normal !important;
+  line-height: 1.25 !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  text-align: right !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__heading--"] {
+  text-align: right !important;
+  line-height: 1.25 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__item--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__itemHasChildren--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="submenuColumn-module__itemLeaf--"] {
+  white-space: normal !important;
+}
+
+/* Account dropdown & footer links readability */
+html.mac-ru-enabled.mac-ru-pharm [class*="accountMenuItems-module__root--"] > div:has(a[href="/MyOrders"]) + div:has(a[href="/MyOrders"]) {
+  display: none !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="accountMenuItems-module__link--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="accountMenuItems-module__signOut--"] {
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="disclaimer-module__root--"] {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="disclaimer-module__callout--"] {
+  height: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="disclaimer-module__calloutBody"],
+html.mac-ru-enabled.mac-ru-pharm [class*="disclaimer-module__calloutBody"] p {
+  direction: ltr !important;
+  text-align: left !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  color: #7b8794 !important;
+  height: auto !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="disclaimer-module__calloutBody"] a {
+  color: #5c6b7a !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="footer-module__linksWrapper"] {
+  gap: 24px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="footer-module__linkItem"] {
+  line-height: 1.45 !important;
+}
+
+/* Catalog, Filters, Listing Headers & Sorting (all category/promo/search/section pages) */
+html.mac-ru-enabled.mac-ru-pharm [class*="breadcrumbs-module__root"],
+html.mac-ru-enabled.mac-ru-pharm [class*="generalBreadcrumbs-module__breadcrumbs"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="generalBreadcrumbs-module__breadcrumbs"] a,
+html.mac-ru-enabled.mac-ru-pharm [class*="generalBreadcrumbs-module__breadcrumbs"] span {
+  margin-left: 0 !important;
+  margin-right: 10px !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="maccabiCare-module__root--"] > h2,
+html.mac-ru-enabled.mac-ru-pharm [class*="promotions-module__root--"] > h2 {
+  max-width: 1400px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-inline: 20px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="maccabiCare-module__root--"] > h2,
+html.mac-ru-enabled.mac-ru-pharm [class*="promotions-module__root--"] > h2,
+html.mac-ru-enabled.mac-ru-pharm [class*="categoryBanner-module__categoryBannerTitle"],
+html.mac-ru-enabled.mac-ru-pharm [class*="articlesPage-module__mainTitle"],
+html.mac-ru-enabled.mac-ru-pharm [class*="articlesPage-module__subTitle"],
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__"] h1,
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__"] > p,
+html.mac-ru-enabled.mac-ru-pharm [class*="favoritesList-module__"] h1,
+html.mac-ru-enabled.mac-ru-pharm [class*="cartPage-module__"] h1,
+html.mac-ru-enabled.mac-ru-pharm [class*="searchPage-module__"] h1,
+html.mac-ru-enabled.mac-ru-pharm [class*="searchPage-module__"] h2 {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="category-module__sortQuantity--"] {
+  direction: ltr !important;
+  flex-direction: row-reverse !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="category-module__quantityItemsText--"] {
+  margin: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="productSort-module__sortButton"] {
+  direction: ltr !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="productSort-module__content--"] {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="productSort-module__sortText"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="productSort-module__menu--"] {
+  direction: ltr !important;
+  text-align: left !important;
+  left: 0 !important;
+  right: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="addToCart-module__"] button {
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="category-module__showResult--"] {
+  direction: ltr !important;
+  gap: 5px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="productsCollection-module__bottomProperties--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="productsCollection-module__bottomProperties--"] > div {
+  direction: ltr !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+}
+
+/* Prescriptions modal & page: full LTR layout, readable buttons & notices */
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__root--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__medicineContent--"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__memberPrice--"] {
+  margin-left: 0 !important;
+  margin-right: 28px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="addNewPrescription-module__addNewPresText--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="addNewPrescription-module__waitPresSubText--"] {
+  padding: 0 0 0 20px !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="addNewPrescription-module__addPresWarningText--"] {
+  margin: 2px 0 0 10px !important;
+  text-align: left !important;
+  line-height: 1.45 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="questionnaire-module__questionsTitle--"] span {
+  padding-right: 0 !important;
+  padding-left: 5px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="questionnaire-module__questionItem--"] {
+  max-width: 520px !important;
+  margin-right: 20px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="questionnaire-module__questionItemText--"] {
+  line-height: 1.4 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="questionnaire-module__questionBox--"] {
+  margin: 0 14px 0 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__divLinks--"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  justify-content: flex-start !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__linkPayment"],
+html.mac-ru-enabled.mac-ru-pharm [class*="chooseMedicine-module__linkContinueShopping"] {
+  width: auto !important;
+  min-width: 220px !important;
+  margin-left: 0 !important;
+  padding-inline: 20px !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] > div,
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] p,
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] li,
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] h5 {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] > div {
+  margin: 28px 0 48px 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] > div > div {
+  margin-left: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] ul {
+  margin: 0 0 0 20px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="pharmacyPrescriptionDetails-module__customFooter--"] li {
+  line-height: 1.65 !important;
+  margin-bottom: 4px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="popupPrescriptionMedicine-module__memberInfo"] {
+  line-height: 1.45 !important;
+}
+
+/* Order history (/MyOrders) & order details (/orderDetails): clean LTR table & aligned headers */
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__root--"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__root--"] h1,
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__root--"] p {
+  text-align: left !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__myOrderContainer--"] table {
+  direction: ltr !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__myOrderContainer--"] table th {
+  text-align: left !important;
+  padding: 0 12px !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__myOrderContainer--"] table th:first-child {
+  padding-left: 30px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__myOrderContainer--"] tr td {
+  text-align: left !important;
+  padding: 18px 12px !important;
+  min-width: 140px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__myOrderContainer--"] [class*="myOrders-module__name--"] {
+  border-right: none !important;
+  border-left: 1px solid #d9d9d9 !important;
+  padding-right: 12px !important;
+  padding-left: 30px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__myOrderContainer--"] [class*="myOrders-module__active--"] {
+  border-left: none !important;
+  border-right: 1px solid #d9d9d9 !important;
+  padding: 18px 30px 18px 12px !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__activeInner--"] {
+  align-items: flex-end !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__supplyRoute--"] {
+  width: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__tdStatus--"] {
+  width: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__tag--"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__tag--"] img,
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__insideNotification--"] {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__tagText--"] {
+  width: auto !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__btnOrderDetails--"] {
+  width: auto !important;
+  min-width: 175px !important;
+  padding: 0 16px !important;
+  white-space: nowrap !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__groupNotification--"],
+html.mac-ru-enabled.mac-ru-pharm [class*="myOrders-module__notification--"] {
+  display: none !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="orderDetails-module__btnBack"] {
+  white-space: nowrap !important;
+}
+
+/* Branches page (/branches): fix RTL BiDi flip on results counter & phone/fax/email row */
+html.mac-ru-enabled.mac-ru-pharm [class*="branchesPage-module__branchResult"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="branchesPage-module__branchDetails--"] {
+  direction: ltr !important;
+  text-align: right !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="branchesPage-module__branchDetailsPharmacist--"] [class*="branchesPage-module__branchDetails--"] {
+  direction: rtl !important;
+}
+
+html.mac-ru-enabled.mac-ru-pharm [class*="branchesPage-module__branchesPharmacistInfoLicense--"] {
+  display: flex !important;
+  flex-direction: row !important;
+  direction: ltr !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+}
+
+/* Maccabi Pharm Login (mac.maccabi4u.co.il/magento/login) — clean form layout & smaller placeholders */
+html.mac-ru-enabled .login.boxShadow {
+  width: 420px !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .text16 {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  margin-bottom: 14px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow ul.nav li.nav-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 4px 10px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow ul.nav li.nav-item a {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .form-row {
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .form-row .col.myID {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .form-row .col.citizen {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .form-group.citizen {
+  gap: 8px !important;
+  justify-content: flex-end !important;
+  padding-top: 15px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow input {
+  font-size: 15.5px !important;
+  padding: 5px 10px 5px 34px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow input::placeholder {
+  font-size: 14px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .floatingPlaceHolder label {
+  font-size: 14.5px !important;
+  line-height: 22px !important;
+  top: 21px !important;
+  right: 10px !important;
+  left: 36px !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .floatingPlaceHolder input:focus ~ label,
+html.mac-ru-enabled .login.boxShadow .floatingPlaceHolder .has-content ~ label {
+  top: -4px !important;
+  right: 2px !important;
+  left: auto !important;
+  font-size: 12.5px !important;
+  line-height: 18px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow button.submit {
+  height: 40px !important;
+  font-size: 17px !important;
+  line-height: 1.2 !important;
+}
+
+/* Prevent OTP confidentiality note from overlapping the submit button */
+html.mac-ru-enabled .login.boxShadow #IdentifyWithOTP {
+  min-height: 265px !important;
+  padding-bottom: 62px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .enterOTPKey {
+  padding-bottom: 62px !important;
+}
+
+html.mac-ru-enabled .login.boxShadow .enterOTPKey button.submit {
+  bottom: 16px !important;
+}

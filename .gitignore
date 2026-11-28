@@ -1,0 +1,17 @@
+# Local agent instructions & workspace tooling
+.agents/
+
+# Build & packaging outputs
+dist/
+*.zip
+*.xpi
+*.crx
+
+# Store marketing screenshots & raw graphics (excluded from repo/packages unless tracked intentionally)
+store-assets/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
