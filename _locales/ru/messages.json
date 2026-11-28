@@ -3,10 +3,6 @@
     "message": "Русский перевод для Maccabi Online",
     "description": "Extension display name"
   },
-  "extShortName": {
-    "message": "Maccabi RU",
-    "description": "Short extension name"
-  },
   "extDescription": {
     "message": "Офлайн-перевод интерфейсов Maccabi Online, Tivi, Maccabi Dent и Maccabi Pharm на русский язык.",
     "description": "Extension short description"
