@@ -49,7 +49,7 @@ Productivity
 
 **Single Purpose** [REQUIRED]
 <!-- Internal field for reviewers (English). One narrow sentence. -->
-Provides 100% offline Russian interface translation and Russian-language navigation search for Maccabi Healthcare Services web portals.
+Provides 100% offline, privacy-safe Russian UI translation using a bundled local dictionary (with zero network requests and no data leaving the browser) exclusively for Maccabi Healthcare Services web portals.
 
 **Primary Language** [REQUIRED]
 Russian
@@ -91,8 +91,8 @@ Russian
 | `https://maccabi-dent.com/*` | host_permissions | Translates visible Hebrew UI labels locally and fixes Russian text layout on the Maccabi Dent portal (apex domain). |
 | `https://www.maccabi-dent.com/*` | host_permissions | Translates visible Hebrew UI labels locally and fixes Russian text layout on the Maccabi Dent portal (`www` subdomain used by site links/redirects). |
 
-### Combined Host Permission Justification (for CWS single text field)
-The extension translates visible Hebrew UI labels into Russian locally in the browser (100% offline, no network calls) and adjusts RTL/LTR layout exclusively on six official Maccabi Healthcare Services web portals: the main patient portal and doctor directory (`online.maccabi4u.co.il`), shared login screens (`mac.maccabi4u.co.il`), Maccabi Tivi (`tivi.maccabi4u.co.il`), Maccabi Pharm (`maccabipharm.maccabi4u.co.il`), and Maccabi Dent (`maccabi-dent.com` and `www.maccabi-dent.com`). Host permissions are also used by the popup to check whether the active tab is a supported Maccabi portal without requesting the broader `tabs` permission. No personal or medical data is ever collected or sent off-device.
+### Combined Host Permission Justification (for Edge / CWS single text field)
+The extension translates visible Hebrew UI labels into Russian locally inside the browser using a static built-in dictionary (100% offline, zero network requests, no external APIs) and adjusts RTL/LTR layout exclusively on six official Maccabi Healthcare Services web portals: the main patient portal and doctor directory (`online.maccabi4u.co.il`), shared login screens (`mac.maccabi4u.co.il`), Maccabi Tivi (`tivi.maccabi4u.co.il`), Maccabi Pharm (`maccabipharm.maccabi4u.co.il`), and Maccabi Dent (`maccabi-dent.com` and `www.maccabi-dent.com`). Host permissions are also used by the popup to detect whether the active tab is a supported Maccabi portal without requesting the broader `tabs` permission. Because all translation happens strictly on-device via a bundled dictionary, no personal or medical data is ever read for collection, stored persistently, or transmitted off-device.
 
 ## Privacy & Data Use
 
