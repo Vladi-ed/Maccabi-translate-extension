@@ -61,11 +61,11 @@ Russian
 | Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | icons/icon128.png |
 | Edge Store Logo [Edge REQUIRED] | 300×300 PNG | ✅ Ready | store-assets/edge-logo-300.png |
 | Opera Package Icon [Opera REC] | 64×64 PNG | ✅ Ready | icons/icon64.png |
-| Screenshot 1 [REQUIRED] | 1280×800 PNG/JPG | ⬜ Not created (Phase 4) | |
-| Screenshot 2 [RECOMMENDED] | 1280×800 PNG/JPG | ⬜ Not created (Phase 4) | |
-| Screenshot 3 [RECOMMENDED] | 1280×800 PNG/JPG | ⬜ Not created (Phase 4) | |
-| Screenshot 4 | 1280×800 PNG/JPG | ⬜ Not created (Phase 4) | |
-| Opera Screenshots [Opera REQ ×2] | 612×408 PNG/JPG | ⬜ Not created (Phase 4 — max 800×600) | |
+| Screenshot 1 [REQUIRED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-1-maccabi-dent-1280x800.png |
+| Screenshot 2 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-2-maccabi-pharm-login-1280x800.png |
+| Screenshot 3 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-3-maccabi-online-login-1280x800.png |
+| Screenshot 4 | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-4-maccabi-tivi-login-1280x800.png |
+| Opera Screenshots [Opera REQ ×2] | 640×400 PNG (≤ 800×600) | ✅ Ready | store-assets/opera-1-maccabi-dent-640x400.png, store-assets/opera-2-maccabi-pharm-640x400.png |
 | Small Promo Tile [RECOMMENDED] | 440×280 PNG/JPG | ⬜ Not created (Phase 4) | |
 | Marquee Promo Tile | 1400×560 PNG/JPG | ⬜ Not created (Phase 4) | |
 
@@ -138,17 +138,16 @@ https://github.com/Vladi-ed/Maccabi-translate-extension
 
 ### Testing Instructions for Reviewers
 - Authenticated patient portal pages (`/sonline/`) require an active Israeli Maccabi Healthcare Services membership and cannot be accessed without personal medical credentials.
-- Reviewers can verify full translation, Russian specialty search, layout adjustments, and the popup on/off toggle immediately without logging in on these public pages:
-  - Doctor directory & Russian specialty search: `https://online.maccabi4u.co.il/serguide/heb/doctors/`
-  - Login UI: `https://mac.maccabi4u.co.il/login`
-  - Maccabi Pharm storefront: `https://maccabipharm.maccabi4u.co.il/`
-  - Maccabi Dent portal: `https://maccabi-dent.com/`
+- Reviewers can verify full translation, layout adjustments, and the popup on/off toggle immediately without logging in on these public pages:
+  - Maccabi Dent portal & clinics finder: `https://maccabi-dent.com/`
+  - Maccabi Online login UI: `https://mac.maccabi4u.co.il/login`
+  - Maccabi Pharm login UI: `https://maccabipharm.maccabi4u.co.il/` (redirects to `mac.maccabi4u.co.il/magento/login`)
+  - Maccabi Tivi login UI: `https://tivi.maccabi4u.co.il/tontv/` (redirects to `mac.maccabi4u.co.il/tivi/login`)
 - Note: Some Maccabi endpoints may enforce Israeli geo-restrictions depending on reviewer IP.
 - The extension is 100% offline with zero network calls (`fetch`/`XHR`/`WebSocket`), zero remote code, and unminified plain-JS source code.
 - Production store packages built via `scripts/package.ps1` exclude the dev-only background reload script (`src/background.js`) and the dev-only `storage` permission, so the published package requests zero API permissions and all dev-only popup buttons remain hidden (`isDevMode()` checks for unpacked installs).
 
 ### Known Issues / Limitations
-- Capture anonymized screenshots (Phase 4) before uploading to Edge / Firefox / Opera.
 - If publishing to Chrome Web Store later, add a dedicated Contact Email alias.
 
 ### Rejection History
