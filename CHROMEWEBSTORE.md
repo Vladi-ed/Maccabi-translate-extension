@@ -61,11 +61,11 @@ Russian
 | Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | icons/icon128.png |
 | Edge Store Logo [Edge REQUIRED] | 300×300 PNG | ✅ Ready | store-assets/edge-logo-300.png |
 | Opera Package Icon [Opera REC] | 64×64 PNG | ✅ Ready | icons/icon64.png |
-| Screenshot 1 [REQUIRED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-1-maccabi-dent-1280x800.png |
-| Screenshot 2 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-2-maccabi-pharm-login-1280x800.png |
-| Screenshot 3 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-3-maccabi-online-login-1280x800.png |
+| Screenshot 1 [REQUIRED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-1-maccabi-online-login-1280x800.png |
+| Screenshot 2 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-2-maccabi-dent-1280x800.png |
+| Screenshot 3 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-3-maccabi-pharm-login-1280x800.png |
 | Screenshot 4 | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-4-maccabi-tivi-login-1280x800.png |
-| Opera Screenshots [Opera REQ ×2] | 640×400 PNG (≤ 800×600) | ✅ Ready | store-assets/opera-1-maccabi-dent-640x400.png, store-assets/opera-2-maccabi-pharm-640x400.png |
+| Opera Screenshots [Opera REQ ×2] | 640×400 PNG (≤ 800×600) | ✅ Ready | store-assets/opera-1-maccabi-online-login-640x400.png, store-assets/opera-2-maccabi-dent-640x400.png |
 | Small Promo Tile [RECOMMENDED] | 440×280 PNG/JPG | ⬜ Not created (Phase 4) | |
 | Marquee Promo Tile | 1400×560 PNG/JPG | ⬜ Not created (Phase 4) | |
 

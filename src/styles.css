@@ -672,20 +672,43 @@ html.mac-ru-enabled [class*="ExpandableReadMore-module__longText"] {
   text-align: left !important;
 }
 
-/* Compact login footer links so all items fit cleanly on one line (mac.maccabi4u.co.il) */
+html.mac-ru-enabled .loginDiv .otp-note {
+  font-size: 14px !important;
+}
+
+/* Compact login footer links and hide overlapping Hebrew Commbox chat pill (mac.maccabi4u.co.il) */
+html.mac-ru-enabled body:has(.loginDiv) #cb_pre_button_wrapper_ifrChat,
+html.mac-ru-enabled body:has(.loginDiv) #divPreChatButton,
+html.mac-ru-enabled body:has(.loginDiv) #cb_divChatIframe {
+  display: none !important;
+}
+
+html.mac-ru-enabled .loginDiv footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px 16px !important;
+  box-sizing: border-box !important;
+}
+
 html.mac-ru-enabled .loginDiv footer ul {
   width: auto !important;
-  max-width: calc(100% - 24px) !important;
-  gap: 6px 10px !important;
+  max-width: 100% !important;
+  direction: ltr !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px 8px !important;
   justify-content: center !important;
   align-items: center !important;
-  padding: 0 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 html.mac-ru-enabled .loginDiv footer ul li {
   margin: 0 !important;
   white-space: nowrap !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
 }
 
 html.mac-ru-enabled .loginDiv footer ul li:empty {
