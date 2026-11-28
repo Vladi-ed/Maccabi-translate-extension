@@ -43,6 +43,7 @@ New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
 # Runtime files relative to repo root (dev-only src/background.js is intentionally omitted)
 $runtimeFiles = @(
   "LICENSE",
+  "_locales/ru/messages.json",
   "icons/icon16.png",
   "icons/icon32.png",
   "icons/icon48.png",
