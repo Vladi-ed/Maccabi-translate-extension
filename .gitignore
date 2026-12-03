@@ -9,6 +9,7 @@ dist/
 
 # Store marketing screenshots & raw graphics (excluded from repo/packages unless tracked intentionally)
 store-assets/
+CHROMEWEBSTORE.md
 
 # OS & editor files
 .DS_Store

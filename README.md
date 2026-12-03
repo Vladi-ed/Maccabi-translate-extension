@@ -12,6 +12,11 @@
 
 Проект не требует `node_modules` и этапа сборки — исходный код полностью открыт, не минифицирован и загружается в браузер напрямую.
 
+## Установка
+- **Microsoft Edge**: [Установить из Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4-%D0%B4%D0%BB%D1%8F-macca/fkabncpfebabblkhfdfmmhipnfglippn)
+- **Mozilla Firefox**: [Установить из Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/maccabi-online-ru/)
+- **Opera**: на модерации в Opera Add-ons
+
 ## Возможности
 - **100% офлайн и приватность**: перевод выполняется строго по встроенным локальным словарям (`src/data/`), без сетевых запросов, трекеров и сторонних API (см. [PRIVACY.md](PRIVACY.md)).
 - **Только видимый интерфейс**: личные и медицинские данные не отправляются в облако и не искажаются; имена врачей и специалистов транслитерируются с мгновенной подсказкой оригинала на иврите при наведении.
