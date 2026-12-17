@@ -52,24 +52,39 @@
     דצמבר: 'Декабрь'
   });
   const NEAREST_APPT_RE = /^התור הפנוי הקרוב:\s*(.+)$/;
+  const SERGUIDE_NEAREST_APPT_RE = /^תור פנוי קרוב\s+(.+)$/;
   const SLOTS_FOR_DAY_PICKTIME_RE = /^תורים פנויים ל(יום\s+.+|שבת\s+.+)$/;
-  const SERGUIDE_RESULTS_COUNT_RE = /^נמצאו\s+(\d+)\s+תוצאות חיפוש(?:\s+בתחום:\s*(.+))?$/;
+  const SERGUIDE_RESULTS_COUNT_RE =
+    /^נמצאו\s+(\d+)\s+תוצאות חיפוש(?:\s+רופאים)?(?:\s+בתחום:\s*(.+))?$/;
+  const SERGUIDE_DOCTORS_COUNT_RE = /^נמצאו\s+(\d+)\s+רופאי\s+(.+)$/;
+  const SERGUIDE_DOCTOR_CATEGORY_RE = /^רופאי\s+(.+)$/;
+  const DOCTOR_EXPERT_IN_RE = /^מומח(?:ה|ית)\s+ב(.+)$/;
   const SERGUIDE_PAGES_RE = /^(\d+)\s+מתוך\s+(\d+)\s+עמודים$/;
   const SERGUIDE_GO_TO_PAGE_RE = /^מעבר לדף תוצאות\s*(\d+)$/;
   const VISIT_SUMMARY_DOCTOR_RE = /^סיכום ביקור\s+אצל\s+(.+)$/;
+  const APPOINTMENT_BOOKED_FOR_DOCTOR_RE =
+    /^תור\s+ל(ד(?:"|''|')?ר'?|פרופ'?)\s+([\u0590-\u05FF][\u0590-\u05FF\s'"-]{1,60}?)\s+זומן בהצלחה$/i;
+  const APPOINTMENT_FOR_DOCTOR_RE =
+    /^תור\s+ל(ד(?:"|''|')?ר'?|פרופ'?)\s+([\u0590-\u05FF][\u0590-\u05FF\s'"-]{1,60})$/i;
+  const APPOINTMENT_SUMMARY_LINE_RE =
+    /^תור\s+(.+?),\s+(.+?)\s+ב(יום\s+.+|שבת\s+.+?)\s+בשעה\s+(\d{1,2}:\d{2})$/;
   const REFERRING_DOCTOR_INLINE_RE =
     /^(.*?)?(רופא מפנה\s*:)\s*([\u0590-\u05FF][\u0590-\u05FF\s'"-]{1,60})$/;
   const REFERRAL_PREFIX_RE = /^הפניה\s*[-–—]\s*(.+)$/;
+  const NO_REFERRAL_NEEDED_RE =
+    /^לרופא\/ה בתחום\s+(.+?)\s+לא צריך הפניה,\s*אפשר לזמן תור כבר עכשיו$/;
   const SPECIALIST_CONSULT_RE = /^התייעצות מומחה\s*[-–—]\s*(.+)$/;
   const REFUND_PREFIX_RE = /^בקשה להחזר עבור\s*[-–—]\s*(.+)$/;
   const FILE_ACTION_PREFIX_RE = /^(מחק קובץ|פתח קובץ)\s*:\s*(.+)$/;
   const MESSAGES_COUNT_RE = /^(\d+)\s+הודע(?:ה|ות)$/;
+  const FOLLOWUP_APPTS_COUNT_RE = /^(\d+)\s+תור(?:י)?\s+המשך$/;
   const FOLLOWED_TESTS_COUNT_RE = /^בדיקות במעקב שלי\s*\((\d+)\)$/;
   const UNREAD_FILTER_COUNT_RE = /^הציגו לי רק הודעות שלא קראתי או לא אישרתי\s*\((\d+)\)$/;
   const PENDING_UNREAD_POPUP_RE =
     /^ממתינ(?:ה|ות)\s+לך\s+(\d+)\s+הודע(?:ה|ות)\s+שלא\s+אושרו\s+ו\/או\s+נקראו\.\s*צפייה\s+בהודעות\s+של\s+בני\s+משפחה\s+תעביר\s+אותך\s+לאזור\s+האישי\s+שלהם$/;
   const SHOWING_DETAILS_RE = /^מציג פרטים של\s+(.+)$/;
   const VACCINATIONS_FOR_RE = /^חיסונים עבור\s+(.+)$/;
+  const CANCEL_APPOINTMENT_FOR_RE = /^האם לבטל את התור של\s+(.+?)\??$/;
   const TIME_AT_RE = /^(בשעה|שעה)\s+(\d{1,2}:\d{2})$/;
   const TIVI_DATE_TIME_RE = /^בתאריך\s+([\d./-]+)\s*,?\s*בשעה\s+(\d{1,2}:\d{2})$/;
   const TIVI_DURATION_RE = /^עד\s+(\d+)\s+דקות$/;
@@ -95,6 +110,7 @@
   const DENT_VIDEO_SUFFIX_RE = /^(.+?)\s+בשיחת וידאו$/;
   const DENT_FROM_PRICE_RE = /^החל מ-?\s*₪?\s*(\d[\d,]*)\s*₪?$/;
   const DENT_DISCOUNT_PCT_RE = /^(עד\s+)?(\d+%)\s+הנחה(?:\s*\((.+)\))?$/;
+  const PLAN_PRICE_RE = /^(מכבי שלי|מכבי זהב|מכבי כסף):\s*(\d[\d,]*)\s*ש"ח$/;
   const PHARM_MORE_COUNT_RE = /^עוד\s*\((\d+)\)$/;
   const PHARM_VALID_UNTIL_STOCK_RE =
     /^בתוקף עד\s+([\d./-]+)\s+או עד גמר המלאי,?\s*המוקדם מביניהם\.?$/;
@@ -251,6 +267,15 @@
       );
     }
 
+    const followupApptsMatch = key.match(FOLLOWUP_APPTS_COUNT_RE);
+    if (followupApptsMatch) {
+      const count = Number(followupApptsMatch[1]);
+      return wrapWhitespace(
+        rawText,
+        `${count} ${pluralRu(count, 'повторный визит', 'повторных визита', 'повторных визитов')}`
+      );
+    }
+
     const followedTestsMatch = key.match(FOLLOWED_TESTS_COUNT_RE);
     if (followedTestsMatch) {
       return wrapWhitespace(rawText, `Отслеживаемые анализы (${followedTestsMatch[1]})`);
@@ -291,6 +316,17 @@
       return wrapWhitespace(rawText, `Прививки для ${vaccinationsForMatch[1]}`);
     }
 
+    const cancelApptForMatch = key.match(CANCEL_APPOINTMENT_FOR_RE);
+    if (cancelApptForMatch) {
+      return wrapWhitespace(rawText, `Отменить запись (${cancelApptForMatch[1]})?`);
+    }
+
+    const planPriceMatch = key.match(PLAN_PRICE_RE);
+    if (planPriceMatch) {
+      const planRu = DICTIONARY.get(normalizeKey(planPriceMatch[1])) || planPriceMatch[1];
+      return wrapWhitespace(rawText, `${planRu}: ${planPriceMatch[2]} ₪`);
+    }
+
     const timeAtMatch = key.match(TIME_AT_RE);
     if (timeAtMatch) {
       const prefixRu = timeAtMatch[1] === 'בשעה' ? 'в' : 'Время';
@@ -307,6 +343,16 @@
       return wrapWhitespace(
         rawText,
         `Снимок выполнен ${imagingSeparatelyMatch[1]} и отображается отдельно`
+      );
+    }
+
+    const noReferralMatch = key.match(NO_REFERRAL_NEEDED_RE);
+    if (noReferralMatch) {
+      const specKey = normalizeKey(noReferralMatch[1]);
+      const specRu = DICTIONARY.get(specKey) || specKey;
+      return wrapWhitespace(
+        rawText,
+        `К врачу (${specRu}) направление не нужно, можно записаться прямо сейчас`
       );
     }
 
@@ -488,6 +534,14 @@
       return wrapWhitespace(rawText, `\u2066Ближайший приём: \u2067${nearestApptMatch[1]}\u2069\u2069`);
     }
 
+    const serguideNearestMatch = key.match(SERGUIDE_NEAREST_APPT_RE);
+    if (serguideNearestMatch) {
+      return wrapWhitespace(
+        rawText,
+        `\u2066Ближайший приём: \u2067${serguideNearestMatch[1]}\u2069\u2069`
+      );
+    }
+
     const slotsPickTimeMatch = key.match(SLOTS_FOR_DAY_PICKTIME_RE);
     if (slotsPickTimeMatch) {
       return wrapWhitespace(rawText, `\u2066Свободное время: \u2067${slotsPickTimeMatch[1]}\u2069\u2069`);
@@ -505,6 +559,33 @@
         return wrapWhitespace(rawText, `Найдено ${count} ${noun} по направлению: ${fields}`);
       }
       return wrapWhitespace(rawText, `Найдено ${count} ${noun}`);
+    }
+
+    const serguideDoctorsMatch = key.match(SERGUIDE_DOCTORS_COUNT_RE);
+    if (serguideDoctorsMatch) {
+      const count = Number(serguideDoctorsMatch[1]);
+      const noun = pluralRu(count, 'врач', 'врача', 'врачей');
+      const specKey = normalizeKey(serguideDoctorsMatch[2]);
+      const specRu = DICTIONARY.get(specKey) || specKey;
+      return wrapWhitespace(rawText, `Найдено ${count} ${noun} (${specRu})`);
+    }
+
+    const serguideDocCategoryMatch = key.match(SERGUIDE_DOCTOR_CATEGORY_RE);
+    if (serguideDocCategoryMatch) {
+      const specKey = normalizeKey(serguideDocCategoryMatch[1]);
+      const specRu = DICTIONARY.get(specKey);
+      if (specRu) {
+        return wrapWhitespace(rawText, `Врачи (${specRu})`);
+      }
+    }
+
+    const expertInMatch = key.match(DOCTOR_EXPERT_IN_RE);
+    if (expertInMatch) {
+      const specKey = normalizeKey(expertInMatch[1]);
+      const specRu = DICTIONARY.get(specKey);
+      if (specRu) {
+        return wrapWhitespace(rawText, `Специалист: ${specRu}`);
+      }
     }
 
     const serguidePagesMatch = key.match(SERGUIDE_PAGES_RE);
@@ -558,6 +639,35 @@
       const rawDoc = normalizeKey(visitSummaryMatch[1]);
       const docRu = translateDoctorTitleText(rawDoc) || transliterateHebrewName(rawDoc);
       return wrapWhitespace(rawText, `Итоги визита — ${docRu}`);
+    }
+
+    const apptBookedForDoctorMatch = key.match(APPOINTMENT_BOOKED_FOR_DOCTOR_RE);
+    if (apptBookedForDoctorMatch) {
+      const rawDoc = normalizeKey(`${apptBookedForDoctorMatch[1]} ${apptBookedForDoctorMatch[2]}`);
+      const docRu = translateDoctorTitleText(rawDoc) || transliterateHebrewName(rawDoc);
+      return wrapWhitespace(rawText, `Запись к врачу (${docRu}) успешно оформлена`);
+    }
+
+    const apptForDoctorMatch = key.match(APPOINTMENT_FOR_DOCTOR_RE);
+    if (apptForDoctorMatch) {
+      const rawDoc = normalizeKey(`${apptForDoctorMatch[1]} ${apptForDoctorMatch[2]}`);
+      const docRu = translateDoctorTitleText(rawDoc) || transliterateHebrewName(rawDoc);
+      return wrapWhitespace(rawText, `Приём: ${docRu}`);
+    }
+
+    const apptSummaryMatch = key.match(APPOINTMENT_SUMMARY_LINE_RE);
+    if (apptSummaryMatch) {
+      const placeKey = normalizeKey(apptSummaryMatch[1]);
+      const placeRu =
+        DICTIONARY.get(normalizeKey(`תור ${placeKey}`)) ||
+        DICTIONARY.get(placeKey) ||
+        `Приём (${placeKey})`;
+      const visitTypeKey = normalizeKey(apptSummaryMatch[2]);
+      const visitTypeRu = DICTIONARY.get(visitTypeKey) || visitTypeKey;
+      return wrapWhitespace(
+        rawText,
+        `\u2066${placeRu}, ${visitTypeRu} — \u2067${apptSummaryMatch[3]}\u2069 в ${apptSummaryMatch[4]}\u2069`
+      );
     }
 
     // 2g. Leading pipe label ("| ביקור רגיל") and pipe-separated dictionary parts ("אורתופדיה ילדים | ביקור רגיל")
@@ -669,6 +779,16 @@
     const visitSummary = key.match(VISIT_SUMMARY_DOCTOR_RE);
     if (visitSummary) {
       return normalizeKey(visitSummary[1]);
+    }
+
+    const apptBookedForDoctor = key.match(APPOINTMENT_BOOKED_FOR_DOCTOR_RE);
+    if (apptBookedForDoctor) {
+      return normalizeKey(`${apptBookedForDoctor[1]} ${apptBookedForDoctor[2]}`);
+    }
+
+    const apptForDoctor = key.match(APPOINTMENT_FOR_DOCTOR_RE);
+    if (apptForDoctor) {
+      return normalizeKey(`${apptForDoctor[1]} ${apptForDoctor[2]}`);
     }
 
     const referring = key.match(REFERRING_DOCTOR_INLINE_RE);

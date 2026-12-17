@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Русский перевод для Maccabi Online
 
-> Last Updated: 2026-11-28
+> Last Updated: 2026-12-03
 
 ## Store Listing
 
@@ -66,7 +66,7 @@ Russian
 | Screenshot 3 [RECOMMENDED] | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-3-maccabi-pharm-login-1280x800.png |
 | Screenshot 4 | 1280×800 PNG/JPG | ✅ Ready | store-assets/screenshot-4-maccabi-tivi-login-1280x800.png |
 | Opera Screenshots [Opera REQ ×2] | 640×400 PNG (≤ 800×600) | ✅ Ready | store-assets/opera-1-maccabi-online-login-640x400.png, store-assets/opera-2-maccabi-dent-640x400.png |
-| Small Promo Tile [RECOMMENDED] | 440×280 PNG/JPG | ⬜ Not created (Phase 4) | |
+| Small Promo Tile [RECOMMENDED] | 440×280 PNG/JPG | ✅ Ready | store-assets/small-promo-tile-440x280.png |
 | Marquee Promo Tile | 1400×560 PNG/JPG | ⬜ Not created (Phase 4) | |
 
 ### Screenshot Notes
@@ -128,11 +128,16 @@ https://t.me/vonder (Telegram `@vonder`) / https://github.com/Vladi-ed/Maccabi-t
 **Homepage URL** [RECOMMENDED]
 https://github.com/Vladi-ed/Maccabi-translate-extension
 
+## Published Store Links
+- **Microsoft Edge Add-ons**: https://microsoftedge.microsoft.com/addons/detail/%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4-%D0%B4%D0%BB%D1%8F-macca/fkabncpfebabblkhfdfmmhipnfglippn
+- **Firefox Add-ons (AMO)**: https://addons.mozilla.org/en-US/firefox/addon/maccabi-online-ru/
+- **Opera Add-ons**: Awaiting moderation
+
 ## Version History
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.1.0 | 2026-11-28 | Added offline Russian translation for Maccabi Pharm, improved doctor/menu Russian search, LTR layout fixes, and cross-browser packaging. | Draft |
+| 1.1.0 | 2026-12-03 | Added offline Russian translation for Maccabi Pharm, improved doctor/menu Russian search, LTR layout fixes, and cross-browser packaging. | Published (Edge, Firefox); In Review (Opera) |
 
 ## Review Notes
 

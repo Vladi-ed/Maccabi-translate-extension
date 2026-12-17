@@ -20,7 +20,7 @@ html.mac-ru-enabled {
 }
 
 /*
- * Restore original RTL tab order on Homepage Lobby (4 tabs).
+ * Restore original RTL tab order on Homepage Lobby (4–5 tabs).
  * Original Maccabi CSS uses inline <a> links inside a block div, so Unicode BiDi
  * flips strong-LTR Russian labels left-to-right. Using RTL flex keeps Tab 1 on the right.
  */
@@ -29,17 +29,39 @@ html.mac-ru-enabled [class*="Lobby__tabsNav"] {
   flex-direction: row !important;
   align-items: stretch !important;
   direction: rtl !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  flex-shrink: 0 !important;
+  max-width: 100% !important;
   gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+html.mac-ru-enabled [class*="Lobby__tabsNav"]::-webkit-scrollbar {
+  display: none;
+}
+
+html.mac-ru-enabled [class*="Lobby__tabNavPersonalRecommendations"] {
+  justify-content: space-between !important;
+  gap: 10px !important;
 }
 
 html.mac-ru-enabled [class*="Lobby__tabLink"] {
   display: inline-flex !important;
   align-items: center !important;
+  flex: 0 0 auto !important;
   direction: ltr !important;
   white-space: nowrap !important;
   margin-right: 0 !important;
   padding: 0 10px !important;
   height: 100% !important;
+}
+
+html.mac-ru-enabled [class*="Lobby__tabLinkPersonalRecommendations"] {
+  padding: 0 6px !important;
+  font-size: 15px !important;
 }
 
 html.mac-ru-enabled [class*="Lobby__tabLink"].active {
@@ -50,10 +72,16 @@ html.mac-ru-enabled [class*="Lobby__tabLink"] [class*="Lobby__aggregation"] {
   margin-left: 4px;
 }
 
+@media (max-width: 1560px) {
+  html.mac-ru-enabled [class*="Lobby__tabLinkPersonalRecommendations"] {
+    padding: 0 4px !important;
+    font-size: 14px !important;
+  }
+}
+
 @media (max-width: 991.98px) {
   html.mac-ru-enabled [class*="Lobby__tabsNav"] {
     gap: 10px;
-    overflow-x: auto;
   }
 }
 
@@ -526,8 +554,24 @@ html.mac-ru-enabled [class*="Carusel__wrap"] {
 }
 
 @media (min-width: 1200px) {
+  html.mac-ru-enabled [class*="Lobby__mainHeadlineFixable"] {
+    min-height: 0 !important;
+    height: auto !important;
+    flex-shrink: 0 !important;
+    justify-content: flex-end !important;
+  }
+
+  html.mac-ru-enabled [class*="Lobby__notTopPageWrap"] [class*="Lobby__mainHeadlineFixable"] {
+    padding-top: 22px !important;
+  }
+
+  html.mac-ru-enabled [class*="Lobby__wrapTab"] {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
   html.mac-ru-enabled [class*="MainBody-module__homePage"][class*="Lobby__mainBody"] {
-    margin-top: 256px !important;
+    margin-top: 238px !important;
   }
 }
 
@@ -993,6 +1037,13 @@ html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadli
   z-index: 15 !important;
 }
 
+/* NewRequest (Doctor / Office): move absolute RTL-left Back link to the right in LTR headline */
+html.mac-ru-enabled [class*="MainHeadline-module__wrap"]:not([class*="MainHeadline-module__homePage"]) [class*="PageTitle__backLink"] {
+  left: auto !important;
+  right: 30px !important;
+  z-index: 15 !important;
+}
+
 html.mac-ru-enabled [role="main"] button.btn[class*="ButtonPickerWithDisableDesc-module__button"],
 html.mac-ru-enabled main button.btn[class*="ButtonPickerWithDisableDesc-module__button"],
 html.mac-ru-enabled button.btn[class*="ButtonPickerWithDisableDesc-module__button"][role="radio"] {
@@ -1001,6 +1052,15 @@ html.mac-ru-enabled button.btn[class*="ButtonPickerWithDisableDesc-module__butto
   max-height: none !important;
   padding-top: 8px !important;
   padding-bottom: 8px !important;
+}
+
+html.mac-ru-enabled [class*="ButtonPickerWithDisableDesc-module__btnWrapDiv"] {
+  height: auto !important;
+  min-height: 82px !important;
+}
+
+html.mac-ru-enabled [class*="ButtonPickerWithDisableDesc-module__btnWrapDiv"] > button[class*="ButtonPickerWithDisableDesc-module__button"] {
+  flex: 0 0 auto !important;
 }
 
 /* ==========================================================================
@@ -1495,6 +1555,12 @@ html.mac-ru-enabled .modal button {
   line-height: 1.25 !important;
   padding-top: 6px;
   padding-bottom: 6px;
+}
+
+/* Keep Russian inline text + link order natural inside @maccabi/m-ui info modals */
+html.mac-ru-enabled [class*="Modal-module__modalHeader"],
+html.mac-ru-enabled [class*="Modal-module__modalBody"] {
+  direction: ltr !important;
 }
 
 /* Remove fixed 170px width limit on NewRequest file attachment buttons */
